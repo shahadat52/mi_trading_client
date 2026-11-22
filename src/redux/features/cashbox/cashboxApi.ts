@@ -18,25 +18,53 @@ const cashboxApi = baseApi.injectEndpoints({
 
 
         getOpeningBal: builder.query({
-            query: () => ({
-                url: `/cashbox/openingBal`,
-                method: "GET",
-            }),
+            query: ({ date }) => {
+                const params = new URLSearchParams()
+                if (date) {
+                    params.append('date', date);
+                }
+                return {
+                    url: `/cashbox/openingBal`,
+                    method: "GET",
+                    params
+                }
+            },
             providesTags: ["Cashbox"],
         }),
         getCashIn: builder.query({
-            query: () => ({
-                url: `/cashbox/cashIn`,
-                method: "GET",
-            }),
+            query: ({ startDate, endDate }) => {
+                const params = new URLSearchParams();
+                if (startDate) {
+                    params.append('startDate', startDate);
+                }
+                if (endDate) {
+                    params.append('endDate', endDate);
+                }
+                return {
+                    url: `/cashbox/cashIn`,
+                    method: "GET",
+                    params
+                }
+            },
             providesTags: ["CashIn"],
         }),
 
         getCashOut: builder.query({
-            query: () => ({
-                url: `/cashbox/cashOut`,
-                method: "GET",
-            }),
+            query: ({ startDate, endDate }) => {
+                const params = new URLSearchParams();
+                if (startDate) {
+                    params.append('startDate', startDate);
+                }
+                if (endDate) {
+                    params.append('endDate', endDate);
+                }
+
+                return {
+                    url: `/cashbox/cashOut`,
+                    method: "GET",
+                    params
+                }
+            },
             providesTags: ["CashOut"],
         }),
 

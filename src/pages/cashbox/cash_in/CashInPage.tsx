@@ -19,7 +19,7 @@ const CashInPage = ({ transactions }: any) => {
                         transactions?.map((txn: any, idx: number) =>
                             <tr key={idx} className="hover:bg-gray-50 text-xs lg:text-sm  md:text-sm">
                                 <td className="py-3 px-4 border-b">
-                                    {format(new Date(txn?.date), "hh:mm a")}
+                                    {idx + 1}) {format(new Date(txn?.date), "hh:mm a")}
                                 </td>
                                 <td className="py-3 px-4 border-b">{txn?.source} <span className="text-xs">({txn?.note})</span></td>
                                 <td className="py-3 px-4 border-b text-green-600">Cash In</td>

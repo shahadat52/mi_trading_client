@@ -5,20 +5,29 @@ import CashInPage from "./cash_in/CashInPage";
 import { BsThreeDotsVertical } from "react-icons/bs";
 import { AddOpeningBalModal } from "./AddOpeningBalModal";
 import { useAppSelector } from "../../redux/hook";
+import { endOfDay, format, startOfDay } from "date-fns";
 
 const CashboxPage = () => {
+
+    const [startDate, setStartDate] = useState<string>(
+        format(startOfDay(new Date()), "yyyy-MM-dd")
+    );
+
+    const [endDate, setEndDate] = useState<string>(
+        format(endOfDay(new Date()), "yyyy-MM-dd")
+    );
     const [action, setAction] = useState('cash_out')
     const tabs = ['cash_out', 'cash_in'];
     const [modalController, setModalController] = useState(false)
     const user = useAppSelector((state) => state.auth.auth.user)
 
-    const { data } = useGetOpeningBalQuery(undefined);
+    const { data } = useGetOpeningBalQuery({ date: startDate });
     const openingBalance = data?.data;
 
-    const { data: cashIn } = useGetCashInQuery(undefined);
+    const { data: cashIn } = useGetCashInQuery({ startDate, endDate });
     const cashInHistories = cashIn?.data;
 
-    const { data: cashOut } = useGetCashOutQuery(undefined)
+    const { data: cashOut } = useGetCashOutQuery({ startDate, endDate })
     const cashOutHistories = cashOut?.data
 
 
@@ -27,9 +36,13 @@ const CashboxPage = () => {
     return (
         <div className="min-w-screen bg-gray-100 p-1">
             {/* Page Header */}
-            <header className="flex justify-between  items-center mb-8 p-5">
-                <h1 className="text-xl font-semibold uppercase text-gray-800">Cashbox <span className="text-xs">({openingBalance?.openingBalance || 0})</span> </h1>
-
+            <header className="flex justify-between  items-center p-5">
+                {
+                    openingBalance?.openingBalance && <h1 className="text-xs font-semibold uppercase text-gray-800">Opening Bal <span className="text-xs">({openingBalance?.openingBalance || 0})</span> </h1>
+                }
+                {
+                    openingBalance?.closingBalance && <h1 className="text-xs font-semibold uppercase text-gray-800">Closing Bal <span className="text-xs">({openingBalance?.closingBalance || 0})</span> </h1>
+                }
                 <div className="dropdown dropdown-left">
                     <div tabIndex={0} role="button" className="text-2xl">
                         <BsThreeDotsVertical />
@@ -39,6 +52,28 @@ const CashboxPage = () => {
                     </ul>
                 </div>
             </header>
+
+            <div className=" flex justify-around mb-2">
+                <div>
+                    <p>Start Date</p>
+                    <input
+                        type="date"
+                        value={startDate}
+                        onChange={(e) => setStartDate(e.target.value)}
+                        className="border rounded px-3 py-2 text-sm"
+                    />
+                </div>
+
+                <div>
+                    <p>End Date</p>
+                    <input
+                        type="date"
+                        value={endDate}
+                        onChange={(e) => setEndDate(e.target.value)}
+                        className="border rounded px-3 py-2 text-sm"
+                    />
+                </div>
+            </div>
 
             {/* Summary Section */}
             <section className="grid grid-cols-3 sm:grid-cols-3 gap-6">
@@ -89,7 +124,7 @@ const CashboxPage = () => {
                 {/* main contain */}
                 <div>
                     {
-                        cashOutHistories?.transactions && action === 'cash_out' && <CashOutPage transactions={cashOutHistories?.transactions} />
+                        cashOutHistories?.transactions && action === 'cash_out' && <CashOutPage transactions={cashOutHistories?.transactions} startDate={startDate} endDate={endDate} />
                     }
 
                     {
