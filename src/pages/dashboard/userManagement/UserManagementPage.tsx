@@ -56,7 +56,7 @@ const UserManagementPage = () => {
     };
     return (
         <div className='mb-16 p-1 text-4xl font-bold uppercase'>
-            <h1 className='my-4 text-center'>User Management</h1>
+            <h1 className='my-4 text-center uppercase'>User Management</h1>
             {/* Desktop view */}
             <div className="overflow-x-auto font-semibold bg-white rounded-lg shadow-sm hidden md:block">
                 {isLoading ? (

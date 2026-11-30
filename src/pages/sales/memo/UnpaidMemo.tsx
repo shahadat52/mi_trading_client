@@ -94,7 +94,7 @@ const UnpaidMemo = ({ sale: saleData, copyLabel, onClose }: any) => {
                                 <div className="w-full text-start"><p className='mb-2'>{sale?.broker === '' ? '' : ` ব্রোকার:${sale?.broker}`}</p></div>
                             </div>
                             <div className="text-start">
-                                তারিখ: {format(sale.date, 'dd/MM/yyyy')} <br /> সময়: {format(sale.date, 'hh:mm a')}
+                                তারিখ: {format(sale.createdAt, 'dd/MM/yyyy')} <br /> সময়: {format(sale.createdAt, 'hh:mm')}
                             </div>
                         </div>
                         <div className='grid grid-cols-3  text-start'>

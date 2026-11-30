@@ -4,6 +4,7 @@ import { useDeleteCommissionProdMutation, useGetCommissionProductsByIdQuery, use
 import { MdAutoDelete } from 'react-icons/md';
 import { toast } from 'react-toastify';
 import ImagePreviewButton from '../../components/ImagePreviewButton';
+import { useAppSelector } from '../../redux/hook';
 
 const CommissionProductDetails = () => {
     const { id } = useParams();
@@ -13,7 +14,9 @@ const CommissionProductDetails = () => {
     const [formData, setFormData] = useState<any>({});
     const [updateProduct] = useUpdateCommissionProdMutation()
     const [deleteProduct] = useDeleteCommissionProdMutation()
-
+    const user = useAppSelector(
+        (state: any) => state?.auth?.auth?.user
+    );
     // Sync local state when data arrives
     useEffect(() => {
         if (data?.data) setFormData(data.data);
@@ -103,7 +106,13 @@ const CommissionProductDetails = () => {
                         <button onClick={() => setIsEditing(true)} className="px-2  py-1 bg-gray-800 text-white rounded-lg hover:bg-black transition">Edit</button>
                     )}
 
-                    <button onClick={() => handleDelete((id as string))} className="text-2xl px-2 py-1 bg-red-600 text-white rounded-lg hover:bg-black transition"><MdAutoDelete /></button>
+                    <button
+                        disabled={user.role === 'manager' || user.role === 'employee'}
+                        onClick={() => handleDelete(id as string)}
+                        className="text-2xl px-2 py-1 bg-red-600 text-white rounded-lg hover:bg-black transition"
+                    >
+                        <MdAutoDelete />
+                    </button>
 
                 </div>
             </div>

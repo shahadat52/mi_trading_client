@@ -29,6 +29,7 @@ export const USER_ROLE_OPTIONS = [
   { value: '', label: 'Select Role' },
   { value: 'admin', label: 'Admin' },
   { value: 'manager', label: 'Manager' },
+  { value: 'audit', label: 'Audit' },
   { value: 'employee', label: 'Employee' },
   { value: 'specialManager', label: 'Special Manager' },
 ];

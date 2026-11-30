@@ -4,7 +4,7 @@ import { useDeletePurchaseMutation, useGetRegualarPurchaseByIdQuery, useUpdatePu
 import DetailField, { type TPurchaseFormData } from "./DetailField";
 import { toast } from "react-toastify";
 import { MdDelete } from "react-icons/md";
-import { useAppDispatch } from "../../redux/hook";
+import { useAppDispatch, useAppSelector } from "../../redux/hook";
 import report_icon from "../../assets/icons/report_icon.png"
 import edit_icon from "../../assets/icons/edit_icon.png"
 import { setTotalCost } from "../../redux/features/product/productSlice";
@@ -18,7 +18,9 @@ const ProductDetails = () => {
     const [deleteProduct] = useDeletePurchaseMutation(undefined)
     const navigate = useNavigate();
     const dispatch = useAppDispatch()
-
+    const user = useAppSelector(
+        (state: any) => state?.auth?.auth?.user
+    );
     const handleComprssImage = async (file: any) => {
         if (!file) return;
         const compressedFile = await compressImage(file);
@@ -219,6 +221,7 @@ const ProductDetails = () => {
                                     Invoice: {formData.invoice || "N/A"}
                                 </span>
                                 <button
+                                    disabled={user.role === 'manager' || user.role === 'employee'}
                                     onClick={() => handleDeleteProduct((id as string))}
 
                                 >

@@ -67,6 +67,7 @@ const UserTable = (user: TUser) => {
                     <option value="specialManager">Special Manager</option>
                     <option value="manager">Manager</option>
                     <option value="employee">Employee</option>
+                    <option value="audit">Audit</option>
                 </select>
 
             </td>

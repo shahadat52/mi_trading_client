@@ -38,7 +38,7 @@ const PaidMemo = ({ sale, onClose }: any) => {
                         <div className="grid grid-cols-2 text-start my-1">
                             <div>নং: {sale.invoice}</div>
                             <div className="text-[11px]">
-                                তারিখ: {format(sale.date, 'dd/MM/yyyy')}  সময়ঃ {format(new Date(sale.createdAt), 'hh:mm a')}
+                                তারিখ: {format(sale.date, 'dd/MM/yyyy')}  সময়ঃ {format(sale.createdAt, 'hh:mm')}
                             </div>
                         </div>
                         <div className='grid grid-cols-2 text-start my-1' >
