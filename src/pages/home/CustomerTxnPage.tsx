@@ -113,7 +113,8 @@ const CustomerTxnPage = () => {
         } finally {
         }
 
-    }
+    };
+
     return (
         <div className='mx-auto'>
             <div className='flex justify-around items-center'>
@@ -278,9 +279,8 @@ const CustomerTxnPage = () => {
                                             className="border-t hover:bg-gray-50 transition"
                                         >
                                             <td className="px-4 py-2">
-                                                {format(new Date(tx.date), 'dd/MM/yyyy')}
-                                                <br />
-                                                {format(new Date(tx.date), 'hh:mm a')}
+                                                {format(tx?.createdAt, 'dd/MM/yyyy')} <br />
+                                                {format(tx?.createdAt, 'hh:mm a')}
                                             </td>
 
                                             <td

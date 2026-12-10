@@ -278,8 +278,8 @@ const SupplierTxnPage = () => {
                                         className="border-t hover:bg-gray-50 transition"
                                     >
                                         <td className="px-4 py-2">
-                                            {format(new Date(tx.date), 'dd/MM/yyyy')} <br />
-                                            {format(new Date(tx.date), 'hh:mm a')}
+                                            {format(tx?.createdAt, 'dd/MM/yyyy')} <br />
+                                            {format(tx?.createdAt, 'hh:mm a')}
                                         </td>
 
                                         <td
@@ -389,26 +389,7 @@ const SupplierTxnPage = () => {
                 )}
             </div>
 
-            {/* ================= Fixed Total ================= */}
-            {/* <div className="fixed my-4 bottom-6 bg-black p-2 left-0 w-full">
-                <div className="mx-auto    text-sm px-2">
-                    <div className="grid  grid-cols-12 justify-between">
-                        <div className="col-span-3 text-red-600 font-medium">
-                            মোট
-                        </div>
-                        <div className="col-span-2 text-red-600 font-medium">
 
-                        </div>
-                        <div className='col-span-4 gap-4 flex justify-between text-center items-center bg-yellow-400'>
-                            <p className="font-semibold text-red-600">  ৳ {totalDebit}</p>
-                            <p className="font-semibold text-green-600"> ৳ {totalCredit}</p>
-                        </div>
-                        <div className='col-span-3 flex justify-between'>
-
-                        </div>
-                    </div>
-                </div>
-            </div> */}
 
 
             <Modal isOpen={isOpen} onClose={() => setIsOpen(false)}>
