@@ -5,6 +5,7 @@ import { useState } from "react";
 import { CATEGORY_OPTIONS } from "../../utils/options";
 import { useGetTotalDueFromAllCustomersQuery } from "../../redux/features/customer/customerApi";
 import { customRound } from "../../utils/customRound";
+import { useAppSelector } from "../../redux/hook";
 
 
 
@@ -19,18 +20,24 @@ const Customers = ({ searchTerm, limit }: Props) => {
     const { data, isLoading } = useGetAllReceivableTxnQuery({ search: searchTerm, limit: limit, category: category });
     const receivableData = data?.data;
     const navigate = useNavigate()
-
+    const user = useAppSelector(
+        (state: any) => state?.auth?.auth?.user
+    );
     if (isLoading) {
         return <div className="min-h-screen">
             <Loading />
         </div>
     }
+
+
     return (
         <div>
             <div className="mb-4 ">
                 <div className="flex items-center justify-between">
                     <div>
-                        <h2 className="text-xl font-bold text-slate-800">↙️পাওনা: {customRound(totalDue?.data?.totalReceivable).toLocaleString() || 0} ৳</h2>
+                        <div>
+                            {user.role === 'audit' ? '' : <h2 className="text-xl font-bold text-slate-800">↙️পাওনা: {customRound(totalDue?.data?.totalReceivable).toLocaleString() || 0} ৳</h2>}
+                        </div>
                         <select
                             value={category}
                             onChange={(e) => setCategory(e.target.value)}

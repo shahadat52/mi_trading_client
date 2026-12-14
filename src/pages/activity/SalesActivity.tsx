@@ -63,19 +63,19 @@ const SalesActivity = ({ startDate: dateFrom, endDate: dateTo }: any) => {
                             <p className='text-xl font-bold' >মোট {totalBag} টালি</p>
                         </div>
                         <div
-                            className="grid grid-cols-4 gap-2">
+                            className="grid grid-cols-3 gap-2">
 
                             {
                                 sales?.map((sale: any, idx: number) =>
                                     <div
                                         key={idx}
-                                        className={`min-h-[150px] border my-2 p-2 rounded-lg text-sm ${sale.salesHistory[0].commission >= 0 ? "bg-green-400" : "bg-white"
+                                        className={`min-h-[150px] border my-2 p-2 rounded-lg text-sm ${sale?.paidSalesHistory[0]?.commission || sale?.otherSalesHistory[0]?.commission >= 0 ? "bg-green-400" : "bg-white"
                                             }`}
                                     >
                                         <div>
                                             <p className='font-bold text-red-600 text-center'>
                                                 {
-                                                    sale?.salesHistory?.reduce((sum: any, item: any) => sum + Number(item.bosta || 0), 0)
+                                                    sale?.paidSalesHistory?.reduce((sum: any, item: any) => sum + Number(item.bosta || 0), 0)
                                                 }: টালি
                                             </p>
                                             <p>
@@ -83,15 +83,30 @@ const SalesActivity = ({ startDate: dateFrom, endDate: dateTo }: any) => {
                                                 {idx + 1}) {sale?._id}
                                             </p>
 
-                                            <div className="text-[11px]">
+                                            <div className='grid grid-cols-2 gap-2'>
+                                                <div className="text-[11px] border border-red-600 rounded p-1">
+                                                    <p className='text-center underline'>Paid</p>
+                                                    {sale?.paidSalesHistory?.map((item: any, idx: number) => (
+                                                        <div key={idx}>
+                                                            <p className="ml-1">
+                                                                {idx + 1}) No-{item?.invoice.split('-')[1]} ({item.bosta}|{item.quantity} {sale.unit === 'কেজি' ? 'kg' : 'bag'} X {item.salePrice}/-)
+                                                            </p>
+                                                        </div>
+                                                    ))}
+                                                </div>
 
-                                                {sale.salesHistory.map((item: any, idx: number) => (
-                                                    <div key={idx}>
-                                                        <p className="ml-1">
-                                                            {idx + 1}) No-{item?.invoice.split('-')[1]} ({item.bosta}|{item.quantity} {sale.unit === 'কেজি' ? 'kg' : 'bag'} X {item.salePrice}/-)
-                                                        </p>
-                                                    </div>
-                                                ))}
+
+                                                <div className="text-[11px] border border-red-600 rounded p-1">
+                                                    <p className='text-center underline mx-2'>Unpaid/Partial</p>
+                                                    {sale?.otherSalesHistory?.map((item: any, idx: number) => (
+                                                        <div key={idx}>
+                                                            <p className="ml-1">
+                                                                {idx + 1}) No-{item?.invoice.split('-')[1]} ({item.bosta}|{item.quantity} {sale.unit === 'কেজি' ? 'kg' : 'bag'} X {item.salePrice}/-) {item.status}
+                                                            </p>
+                                                        </div>
+                                                    ))}
+                                                </div>
+
                                             </div>
                                         </div>
                                     </div>)

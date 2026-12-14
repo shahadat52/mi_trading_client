@@ -16,7 +16,7 @@ const PrivateRoute = ({ children }: { children: React.ReactNode }) => {
     return <Navigate to="/login" replace />;
   }
 
-  return user && (user?.role === 'admin' || user?.role === 'specialManager' || user?.role === 'manager' || user?.role === 'employee')
+  return user && (user?.role === 'admin' || user?.role === 'specialManager' || user?.role === 'manager' || user?.role === 'employee' || user?.role === 'audit')
     ? children
     : <Navigate to="/login" replace />;
 };

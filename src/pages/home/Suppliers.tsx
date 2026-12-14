@@ -3,6 +3,7 @@ import { useGetAllPayableTxnQuery } from "../../redux/features/partyledger/party
 import Loading from "../../components/Loading";
 import { useGetTotalPayableToSupplierQuery } from "../../redux/features/supplierTxn/supplierTxnApi";
 import { customRound } from "../../utils/customRound";
+import { useAppSelector } from "../../redux/hook";
 
 
 
@@ -20,7 +21,9 @@ const Suppliers = ({ searchTerm, limit }: Props) => {
 
     const { data: total } = useGetTotalPayableToSupplierQuery({ supplierType: 'regular' })
 
-
+    const user = useAppSelector(
+        (state: any) => state?.auth?.auth?.user
+    );
     if (isLoading) {
         return <Loading />
     }
@@ -28,7 +31,9 @@ const Suppliers = ({ searchTerm, limit }: Props) => {
         <div>
             <div className="mb-1 ">
                 <div className="flex items-center justify-between">
-                    <h2 className="text-xl font-bold text-slate-800">↗️দেনা: {customRound(total?.data?.totalPayable).toLocaleString() || 0} ৳</h2>
+                    {
+                        user.role === 'audit' ? '' : <h2 className="text-xl font-bold text-slate-800">↗️দেনা: {customRound(total?.data?.totalPayable).toLocaleString() || 0} ৳</h2>
+                    }
 
                 </div>
             </div>

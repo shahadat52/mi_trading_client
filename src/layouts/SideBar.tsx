@@ -65,9 +65,6 @@ const SideBar = () => {
         });
     };
 
-    /**
-     * Close mobile drawer
-     */
     const closeMobileDrawer = () => {
         dispatch(setDrawerController(false));
     };
@@ -135,7 +132,7 @@ const SideBar = () => {
                             </h2>
 
                             <p className="text-sm uppercase text-slate-400">
-                                {user?.role}
+                                {user?.role === 'audit' ? '' : user?.role}
                             </p>
                         </div>
                     </div>
@@ -191,84 +188,7 @@ const SideBar = () => {
                             </span>
                         </NavLink>
 
-                        {/* <NavLink
-                            to="/cheque"
-                            end
-                            onClick={closeMobileDrawer}
-                            title="Home"
-                            className={({ isActive }) =>
-                                `
-                                group
-                                flex
-                                items-center
-                                rounded-md
-                                py-2.5
-                                text-sm
-                                font-medium
-                                transition-all
-                                duration-200
 
-                                ${isActive
-                                    ? "bg-blue-600 text-white shadow-md shadow-blue-900/20"
-                                    : "text-slate-300 hover:bg-white/10 hover:text-white"
-                                }
-                                `
-                            }
-                        >
-                            <Banknote
-                                size={19}
-                                className="shrink-0 mr-4"
-                            />
-
-                            <span
-                                className={`
-                                    whitespace-nowrap
-                                    transition-all
-                                    duration-200
-                                `}
-                            >
-                                Cheque
-                            </span>
-                        </NavLink> */}
-                        {/* <NavLink
-                            to="/chequePayments"
-                            end
-                            onClick={closeMobileDrawer}
-                            title="Cheque Payments"
-                            className={({ isActive }) =>
-                                `
-                                group
-                                flex
-                                items-center
-                                rounded-md
-                                py-2.5
-                                text-sm
-                                font-medium
-                                transition-all
-                                duration-200
-
-                                ${isActive
-                                    ? "bg-blue-600 text-white shadow-md shadow-blue-900/20"
-                                    : "text-slate-300 hover:bg-white/10 hover:text-white"
-                                }
-                                `
-                            }
-                        >
-                            <Banknote
-                                size={19}
-                                className="shrink-0 mr-4"
-                            />
-
-                            <span
-                                className={`
-                                    whitespace-nowrap
-                                    transition-all
-                                    duration-200
-                                `}
-                            >
-                                Cheque Payments
-                            </span>
-                        </NavLink> */}
                         {menuItems.map((menu: any) => {
                             const activeParent = isActiveParent(
                                 menu.subItems

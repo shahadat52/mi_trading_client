@@ -21,7 +21,9 @@ import hr_icon from "../../assets/icons/hr_icon1.png";
 import { useState } from "react";
 import HomePageMenuToggleButton from "../../components/buttons/HomePageMenuToggleButton";
 
+
 const HomePage = () => {
+
     const [menuOpen, setMenuOpen] = useState(false)
     const menuItems = [
         { path: "/products", label: "Products", icon: <AiFillProduct /> },
