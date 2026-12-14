@@ -9,7 +9,11 @@ const SalesActivity = ({ startDate: dateFrom, endDate: dateTo }: any) => {
     const sales = data?.data || []
     const totalBag = sales?.reduce(
         (total: any, obj: any) =>
-            total + obj.salesHistory?.reduce((sum: any, item: any) => sum + Number(item.bosta || 0), 0),
+            total + obj.paidSalesHistory?.reduce((sum: any, item: any) => sum + Number(item.bosta || 0), 0),
+        0
+    ) + sales?.reduce(
+        (total: any, obj: any) =>
+            total + obj.otherSalesHistory?.reduce((sum: any, item: any) => sum + Number(item.bosta || 0), 0),
         0
     );
 
@@ -75,7 +79,7 @@ const SalesActivity = ({ startDate: dateFrom, endDate: dateTo }: any) => {
                                         <div>
                                             <p className='font-bold text-red-600 text-center'>
                                                 {
-                                                    sale?.paidSalesHistory?.reduce((sum: any, item: any) => sum + Number(item.bosta || 0), 0)
+                                                    (sale?.paidSalesHistory?.reduce((sum: any, item: any) => sum + Number(item.bosta || 0), 0)) + (sale?.otherSalesHistory?.reduce((sum: any, item: any) => sum + Number(item.bosta || 0), 0))
                                                 }: টালি
                                             </p>
                                             <p>
