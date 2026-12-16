@@ -70,14 +70,13 @@ const ChequeList: FC<ChequeListProps> = ({ head, cheque, index, }) => {
 
     const [updateComments] = useUpdateSalesCommentsMutation()
     const handleUpdateComments = async (data: any) => {
-        const isConfirm = confirm("পরিশোধ হয়ে থাকলে OK চাপুন?")
+        const isConfirm = confirm("পরিশোধ হয়ে থাকলে OK চাপুনnn?")
 
         if (!isConfirm) {
             return
         }
         await updateComments(data)
     }
-
     return (
         <tr className={`align-top transition-colors hover:bg-blue-50/40 ${isBackDate ? '' : 'text-red-600'}`}>
             {/* Serial Number */}
