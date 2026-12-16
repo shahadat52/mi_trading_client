@@ -30,7 +30,7 @@ const ChequeList: FC<ChequeListProps> = ({ head, cheque, index, }) => {
     const customerAddress = cheque.customer?.address?.trim() || cheque.supplier?.address?.trim();
     const invoice = cheque.invoice?.trim() || "N/A";
     const comments = cheque.comments?.trim() || cheque.note?.trim() || "কোনো মন্তব্য নেই";
-
+    console.log(comments)
     const note = comments
         .split(":")
         .map((item) => item.trim())
@@ -114,12 +114,14 @@ const ChequeList: FC<ChequeListProps> = ({ head, cheque, index, }) => {
             </td>
             <td className="border-b border-gray-100 px-4 py-1">
                 {
-                    head === 'receivable' ? <div onClick={() => handleUpdateComments(comments)} className="text-green-600 flex justify-center  font-bold text-xl min-w-0 pointer-coarse: ">
+                    head === 'receivable' && <div onClick={() => handleUpdateComments(comments)} className="text-green-600 flex justify-center  font-bold text-xl min-w-0 pointer-coarse: ">
                         <FaCheckSquare />
-                    </div> :
-                        <div onClick={() => handleUpdateNote(comments)} className="text-green-600 flex justify-center  font-bold text-xl min-w-0 pointer-coarse: ">
-                            <FaCheckSquare />
-                        </div>
+                    </div>
+                }
+                {
+                    head === 'payable' && <div onClick={() => handleUpdateNote(comments)} className="text-green-600 flex justify-center  font-bold text-xl min-w-0 pointer-coarse: ">
+                        <FaCheckSquare />
+                    </div>
                 }
             </td>
         </tr>
