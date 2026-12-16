@@ -11,11 +11,7 @@ const SalesActivity = ({ startDate: dateFrom, endDate: dateTo }: any) => {
         (total: any, obj: any) =>
             total + obj.salesHistory?.reduce((sum: any, item: any) => sum + Number(item.bosta || 0), 0),
         0
-    ) + sales?.reduce(
-        (total: any, obj: any) =>
-            total + obj.salesHistory?.reduce((sum: any, item: any) => sum + Number(item.bosta || 0), 0),
-        0
-    );
+    )
 
     isLoading && <p>
         <p>
