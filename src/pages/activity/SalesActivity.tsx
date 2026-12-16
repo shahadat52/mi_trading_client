@@ -63,7 +63,7 @@ const SalesActivity = ({ startDate: dateFrom, endDate: dateTo }: any) => {
                             <p className='text-xl font-bold' >মোট {totalBag} টালি</p>
                         </div>
                         <div
-                            className="grid grid-cols-5 gap-2">
+                            className="grid grid-cols-4 gap-2">
 
                             {
                                 sales?.map((sale: any, idx: number) =>
@@ -75,8 +75,8 @@ const SalesActivity = ({ startDate: dateFrom, endDate: dateTo }: any) => {
                                         <div>
                                             <p className='font-bold text-red-600 text-center'>
                                                 {
-                                                    (sale?.salesHistory?.reduce((sum: any, item: any) => sum + Number(item.bosta || 0), 0)) + (sale?.salesHistory?.reduce((sum: any, item: any) => sum + Number(item.bosta || 0), 0))
-                                                }: টালি
+                                                    (sale?.salesHistory?.reduce((sum: any, item: any) => sum + Number(item.bosta || 0), 0))
+                                                }
                                             </p>
                                             <p>
 
