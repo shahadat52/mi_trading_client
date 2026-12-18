@@ -25,7 +25,7 @@ const DueSalesPage = ({ startDate, endDate }: any) => {
     const printRef = useRef<HTMLDivElement>(null);
     const handlePrint = useReactToPrint({
         contentRef: printRef,
-        documentTitle: "Customer-Transaction-Report",
+        documentTitle: "Customer-Due_txn-Report",
     });
     return (
         <div>
@@ -41,7 +41,7 @@ const DueSalesPage = ({ startDate, endDate }: any) => {
                 {/* Empty State */}
                 {!isLoading && !isError && sales?.length === 0 && (
                     <div className="py-10 text-center text-gray-500 text-sm">
-                        No transactions found for Customers.
+                        No Due transactions found.
                     </div>
                 )}
 
@@ -57,7 +57,7 @@ const DueSalesPage = ({ startDate, endDate }: any) => {
                             </button>
                         </div>
                         <div className='text-center'>
-                            <h1 className='font-bold text-xl uppercase' >Customer Txn Reports</h1>
+                            <h1 className='font-bold text-xl uppercase' >Due Txn Reports</h1>
                             <p >From {format(startDate, 'dd-MM-yyyy')} To {format(endDate, 'dd-MM-yyyy')}</p>
                         </div>
                         <table className="w-full text-xs">

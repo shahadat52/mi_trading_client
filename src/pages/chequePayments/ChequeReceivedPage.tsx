@@ -3,6 +3,8 @@ import { FiFileText, FiMessageSquare, FiUser } from "react-icons/fi";
 import { useGetAllReceivableChequeQuery } from "../../redux/features/cheque/chequeApi";
 import ChequeList, { type Cheque } from "./ChequeList";
 import { ActivityIcon } from "lucide-react";
+import { useRef } from "react";
+import { useReactToPrint } from "react-to-print";
 
 const ChequeReceivedPage = () => {
     const {
@@ -13,21 +15,32 @@ const ChequeReceivedPage = () => {
     } = useGetAllReceivableChequeQuery(undefined);
 
     const cheques: Cheque[] = data?.data ?? [];
-
+    const printRef = useRef<HTMLDivElement>(null);
+    const handlePrint = useReactToPrint({
+        contentRef: printRef,
+        documentTitle: "Receivable Cheque List",
+    });
     return (
         <section className="w-full space-y-5">
             {/* Page Header */}
-            <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center justify-between gap-3 mx-2">
                 <div>
-                    <h1 className="text-xl mx-2 mt-2 font-bold text-gray-800 sm:text-2xl">
+                    <h1 className="text-xl  mt-2 font-bold text-gray-800 sm:text-2xl">
                         Receivable Cheques
                     </h1>
-                </div>
-
-                <div className="rounded-lg border border-blue-100 bg-blue-50 px-4 py-2 mt-1">
                     <p className="text-sm font-medium text-blue-600">
                         Total Cheques  {cheques.length}
                     </p>
+                </div>
+
+                <div className="">
+                    <button
+                        onClick={handlePrint}
+                        className="my-1 min-w-40 mb-[-23px] px-2 py-1 rounded bg-blue-600 text-white no-print"
+                    >
+                        Print Report
+                    </button>
+
                 </div>
             </div>
 
@@ -63,7 +76,7 @@ const ChequeReceivedPage = () => {
 
             {/* Cheque Table */}
             {!isLoading && !isError && (
-                <div className="mb-1 overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
+                <div ref={printRef} className="mb-1 overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
                     <div className="overflow-x-auto">
                         <table className="w-full min-w-[700px] table-fixed text-left">
                             <thead>

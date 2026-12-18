@@ -103,12 +103,15 @@ const ChequeList: FC<ChequeListProps> = ({ head, cheque, index, }) => {
                 </span>
             </td>
 
-            {/* Comments */}
             <td className="border-b border-gray-100 px-4 py-1">
-                <div className="min-w-0">
-                    <div className="tooltip tooltip-bottom " data-tip={comments}>
-                        <button className="">{comments.slice(0, 30)}</button>
-                    </div>
+                {/* Screen View */}
+                <div className="tooltip tooltip-bottom print:hidden" data-tip={comments}>
+                    <button>{comments.slice(0, 30)}</button>
+                </div>
+
+                {/* Print View */}
+                <div className="hidden print:block whitespace-normal break-words">
+                    {comments}
                 </div>
             </td>
             <td className="border-b border-gray-100 px-4 py-1">
