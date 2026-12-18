@@ -106,7 +106,7 @@ const ChequePaymentsPage = () => {
                                         </span>
                                     </th>
 
-                                    <th className="w-[36%] px-4 py-4 text-xs font-semibold uppercase tracking-wide text-gray-600">
+                                    <th className="print:hidden  w-[36%] px-4 py-4 text-xs font-semibold uppercase tracking-wide text-gray-600">
                                         <span className="flex items-center justify-center gap-2">
                                             <ActivityIcon size={16} />
                                             Action

@@ -110,11 +110,11 @@ const ChequeList: FC<ChequeListProps> = ({ head, cheque, index, }) => {
                 </div>
 
                 {/* Print View */}
-                <div className="hidden print:block whitespace-normal break-words">
+                <div className="hidden print:block print:text-xs whitespace-normal break-words">
                     {comments}
                 </div>
             </td>
-            <td className="border-b border-gray-100 px-4 py-1">
+            <td className="print:hidden border-b border-gray-100 px-4 py-1">
                 {
                     head === 'receivable' && <div onClick={() => handleUpdateComments(comments)} className="text-green-600 flex justify-center  font-bold text-xl min-w-0 pointer-coarse: ">
                         <FaCheckSquare />
