@@ -9,6 +9,7 @@ import MfsTxnActivity from "./MfsTxnActivity";
 import OthersActivity from "./OthersActivity";
 import BrokerTxnActivity from "./BrokerTxnActivity";
 import { LIMIT_OPTIONS } from "../../utils/options";
+import DueSalesPage from "./DueSalesPage";
 
 const ActivityPage = () => {
     const [limit, setLimit] = useState(10)
@@ -23,7 +24,7 @@ const ActivityPage = () => {
         format(endOfDay(new Date()), "yyyy-MM-dd")
     );
 
-    const tabs = ["Sales", "Purchase", "CustomerTxn", "SupplierTxn", "BankTxn", "MFSTxn", "BrokerTxns", "Others"];
+    const tabs = ["Sales", "Purchase", "CustomerTxn", "DueSales", "SupplierTxn", "BankTxn", "MFSTxn", "BrokerTxns", "Others"];
 
     const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
@@ -138,6 +139,13 @@ const ActivityPage = () => {
 
                     {action === "CustomerTxn" && (
                         <CustomerTxnActivity
+                            startDate={startDate}
+                            endDate={toDate}
+                        />
+                    )}
+
+                    {action === "DueSales" && (
+                        <DueSalesPage
                             startDate={startDate}
                             endDate={toDate}
                         />

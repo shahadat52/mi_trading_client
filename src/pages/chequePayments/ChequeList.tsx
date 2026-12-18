@@ -30,7 +30,6 @@ const ChequeList: FC<ChequeListProps> = ({ head, cheque, index, }) => {
     const customerAddress = cheque.customer?.address?.trim() || cheque.supplier?.address?.trim();
     const invoice = cheque.invoice?.trim() || "N/A";
     const comments = cheque.comments?.trim() || cheque.note?.trim() || "কোনো মন্তব্য নেই";
-    console.log(comments)
     const note = comments
         .split(":")
         .map((item) => item.trim())
